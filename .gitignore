@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+*.local
+
+# Secrets
+client_secret.json
+token.json
+credentials.json
+cookies.json
+
+# Data
+data/
+results/
+thumbnails/
+clips/
+*.mp4
+*.avi
+*.mov
+*.mkv
+test.db
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Docker
+docker-compose.override.yml
+
+# Node
+node_modules/
+package-lock.json
+playwright-report/
+test-results/
+
+# Reports
+reports/

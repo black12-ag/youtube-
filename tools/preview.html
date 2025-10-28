@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preview: Thumbnails & Clips</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+      .card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: #fff; }
+      .card img { width: 100%; display: block; }
+      .card .meta { padding: 8px 12px; font-size: 14px; color: #333; }
+    </style>
+  </head>
+  <body>
+    <h1>Preview</h1>
+    <p>Drop generated thumbnails and clips into the same directory as this file to preview. Adjust links as needed.</p>
+
+    <h2>Thumbnails (16:9)</h2>
+    <div class="grid">
+      <div class="card"><img src="thumb_16x9_1.png" alt="thumb_1"><div class="meta">thumb_16x9_1.png</div></div>
+      <div class="card"><img src="thumb_16x9_2.png" alt="thumb_2"><div class="meta">thumb_16x9_2.png</div></div>
+      <div class="card"><img src="thumb_16x9_3.png" alt="thumb_3"><div class="meta">thumb_16x9_3.png</div></div>
+      <div class="card"><img src="thumb_16x9_4.png" alt="thumb_4"><div class="meta">thumb_16x9_4.png</div></div>
+      <div class="card"><img src="thumb_16x9_5.png" alt="thumb_5"><div class="meta">thumb_16x9_5.png</div></div>
+    </div>
+
+    <h2>Thumbnails (4:5)</h2>
+    <div class="grid">
+      <div class="card"><img src="thumb_4x5_1.png" alt="thumb_1"><div class="meta">thumb_4x5_1.png</div></div>
+      <div class="card"><img src="thumb_4x5_2.png" alt="thumb_2"><div class="meta">thumb_4x5_2.png</div></div>
+      <div class="card"><img src="thumb_4x5_3.png" alt="thumb_3"><div class="meta">thumb_4x5_3.png</div></div>
+      <div class="card"><img src="thumb_4x5_4.png" alt="thumb_4"><div class="meta">thumb_4x5_4.png</div></div>
+      <div class="card"><img src="thumb_4x5_5.png" alt="thumb_5"><div class="meta">thumb_4x5_5.png</div></div>
+    </div>
+
+    <h2>Thumbnails (9:16)</h2>
+    <div class="grid">
+      <div class="card"><img src="thumb_9x16_1.png" alt="thumb_1"><div class="meta">thumb_9x16_1.png</div></div>
+      <div class="card"><img src="thumb_9x16_2.png" alt="thumb_2"><div class="meta">thumb_9x16_2.png</div></div>
+      <div class="card"><img src="thumb_9x16_3.png" alt="thumb_3"><div class="meta">thumb_9x16_3.png</div></div>
+      <div class="card"><img src="thumb_9x16_4.png" alt="thumb_4"><div class="meta">thumb_9x16_4.png</div></div>
+      <div class="card"><img src="thumb_9x16_5.png" alt="thumb_5"><div class="meta">thumb_9x16_5.png</div></div>
+    </div>
+
+    <h2>Clips</h2>
+    <ul>
+      <li><a href="clips/clip_1_15s.mp4">clip_1_15s.mp4</a></li>
+      <li><a href="clips/clip_2_30s.mp4">clip_2_30s.mp4</a></li>
+      <li><a href="clips/clip_3_60s.mp4">clip_3_60s.mp4</a></li>
+    </ul>
+  </body>
+</html>

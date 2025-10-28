@@ -1,0 +1,9 @@
+{
+  "name": "youtube-starter-node",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "googleapis": "^140.0.0",
+    "minimist": "^1.2.8"
+  }
+}

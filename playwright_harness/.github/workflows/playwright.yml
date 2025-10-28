@@ -1,0 +1,56 @@
+name: Playwright QA Harness
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # nightly at 03:00 UTC
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install deps
+        working-directory: playwright_harness
+        run: npm ci
+
+      - name: Install browsers
+        working-directory: playwright_harness
+        run: npx playwright install --with-deps
+
+      - name: Restore COOKIE_JSON if provided
+        if: env.COOKIE_JSON_BASE64 != ''
+        env:
+          COOKIE_JSON_BASE64: ${{ secrets.COOKIE_JSON_BASE64 }}
+        run: |
+          mkdir -p playwright_harness
+          echo "$COOKIE_JSON_BASE64" | base64 -d > playwright_harness/cookies.json
+
+      - name: Run tests
+        working-directory: playwright_harness
+        env:
+          TEST_VIDEO_URL: ${{ secrets.TEST_VIDEO_URL }}
+          ISOLATE_METRICS: 'true'
+          DRY_RUN: ${{ vars.DRY_RUN || 'false' }}
+          COOKIE_JSON: ${{ github.workspace }}/playwright_harness/cookies.json
+        run: npx playwright test
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright_harness/reports/html
+
+      - name: Upload failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: playwright_harness/reports/screenshots
